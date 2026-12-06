@@ -8,7 +8,7 @@
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
     #output { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
-    button { margin-top: 50px; cursor: pointer; }
+    button { margin-top: 5px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -41,7 +41,7 @@
                 document.getElementById("output").innerText = "Fehler: input.txt konnte nicht im Repository gefunden werden."
                 return
             content = await response.text()
-            quelle = "Standard-Datei (input.txt aus GitHub)"
+            quelle = "Standard-Datei (input.txt)"
 
         lines = content.strip().split("\n")
 
