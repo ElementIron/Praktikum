@@ -8,13 +8,13 @@
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
     #output { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
-    button { margin-top: 10px; padding: 8px 16px; cursor: pointer; }
+    button { margin-top: 50px; cursor: pointer; }
   </style>
 </head>
 <body>
 
   <h2>Sitzplatz-Rechner (Tag 5)</h2>
-  <p>Wähle eine eigene <strong>Input</strong>-Datei aus (oder lasse es leer für Standard <code>tag5.txt</code>):</p>
+  <p>Wähle eine eigene <strong>Input</strong>-Datei aus (oder lasse es leer für Standard <code>input.txt</code>):</p>
   <input type="file" id="file-upload" accept=".txt" />
   <br>
   <button id="execute">Ausführen</button>
@@ -36,12 +36,12 @@
             content = await first_file.text()
             quelle = f"Eigene Datei ({first_file.name})"
         else:
-            response = await fetch("tag5.txt")
+            response = await fetch("input.txt")
             if not response.ok:
-                document.getElementById("output").innerText = "Fehler: tag5.txt konnte nicht im Repository gefunden werden."
+                document.getElementById("output").innerText = "Fehler: input.txt konnte nicht im Repository gefunden werden."
                 return
             content = await response.text()
-            quelle = "Standard-Datei (tag5.txt aus GitHub)"
+            quelle = "Standard-Datei (input.txt aus GitHub)"
 
         lines = content.strip().split("\n")
 
