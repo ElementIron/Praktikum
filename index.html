@@ -8,29 +8,41 @@
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
     #output { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
+    button { margin-top: 10px; padding: 8px 16px; cursor: pointer; }
   </style>
 </head>
 <body>
 
   <h2>Sitzplatz-Rechner (Tag 5)</h2>
-  <p>Wähle deine <strong>tag5.txt</strong> Datei aus:</p>
+  <p>Wähle eine eigene <strong>Input</strong>-Datei aus (oder lasse es leer für Standard <code>tag5.txt</code>):</p>
   <input type="file" id="file-upload" accept=".txt" />
+  <br>
+  <button id="execute">Ausführen</button>
   
   <div id="output">Lade Python...</div>
 
   <script type="mpy">
-    from pyscript import document, when
+    from pyscript import document, when, fetch
 
-    document.getElementById("output").innerText = "Bereit! Bitte tag5.txt auswählen."
+    document.getElementById("output").innerText = "Bereit! Datei wählen oder direkt auf 'Ausführen' klicken."
 
-    @when("change", "#file-upload")
+    @when("click", "#execute")
     async def process_file(event):
-        file_list = event.target.files
-        if not file_list:
-            return
-            
-        first_file = file_list.item(0)
-        content = await first_file.text()
+        file_input = document.getElementById("file-upload")
+        file_list = file_input.files
+
+        if file_list and file_list.length > 0:
+            first_file = file_list.item(0)
+            content = await first_file.text()
+            quelle = f"Eigene Datei ({first_file.name})"
+        else:
+            response = await fetch("tag5.txt")
+            if not response.ok:
+                document.getElementById("output").innerText = "Fehler: tag5.txt konnte nicht im Repository gefunden werden."
+                return
+            content = await response.text()
+            quelle = "Standard-Datei (tag5.txt aus GitHub)"
+
         lines = content.strip().split("\n")
 
         hseat = 0
@@ -77,7 +89,7 @@
             if seatid > highseat:
                 highseat = seatid
 
-        ergebnisse = []
+        ergebnisse = [f"Quelle: {quelle}", ""]
         ergebnisse.append("Höchste Sitzplatz-ID: " + str(highseat))
         
         listseats.sort()
