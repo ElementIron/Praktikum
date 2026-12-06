@@ -9,6 +9,10 @@
     body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
     #output { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
     button { margin-top: 5px; cursor: pointer; }
+    footer { margin-top: 50px; padding-top: 15px; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #666; }
+    footer summary { cursor: pointer; color: #555; }
+    footer p { margin: 8px 0 0 0; line-height: 1.4; }
+    footer a { color: #555; }
   </style>
 </head>
 <body>
@@ -100,5 +104,18 @@
 
         document.getElementById("output").innerText = "\n".join(ergebnisse)
   </script>
+
+  <footer>
+    <details>
+      <summary>Datenschutz</summary>
+      <p>
+        <strong>Verarbeitung im Browser:</strong> Ausgewählte Textdateien werden ausschließlich lokal in deinem Browser (via PyScript/MicroPython) ausgewertet und nicht an einen Server hochgeladen.
+      </p>
+      <p>
+        <strong>Hosting &amp; externe Ressourcen:</strong> Diese Seite wird über <em>GitHub Pages</em> (GitHub Inc.) bereitgestellt. Beim Aufruf werden technisch notwendige Verbindungsdaten (z.&nbsp;B. deine IP-Adresse) an GitHub sowie zum Laden der Python-Laufzeitumgebung an das CDN von <em>pyscript.net</em> übermittelt. Weitere Infos findest du in der <a href="https://github.com" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.
+      </p>
+    </details>
+  </footer>
+  
 </body>
 </html>
