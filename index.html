@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Advent of Code - Tag 5</title>
+  <link rel="stylesheet" href="https://pyscript.net" />
+  <script type="module" src="https://pyscript.net"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+    #output { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+  <h2>Sitzplatz-Rechner (Tag 5)</h2>
+  <p>Wähle deine <strong>tag5.txt</strong> Datei aus:</p>
+  <input type="file" id="file-upload" accept=".txt" />
+  
+  <div id="output">Lade Python...</div>
+
+  <script type="mpy">
+    from pyscript import document, when
+
+    document.getElementById("output").innerText = "Bereit! Bitte tag5.txt auswählen."
+
+    @when("change", "#file-upload")
+    async def process_file(event):
+        file_list = event.target.files
+        if not file_list:
+            return
+            
+        first_file = file_list.item(0)
+        content = await first_file.text()
+        lines = content.strip().split("\n")
+
+        hseat = 0
+        l2seat = 1024
+        listseats = []
+        highseat = 0
+
+        for bp in lines:
+            bp = bp.strip()
+            if len(bp) < 10:
+                continue
+            trow = 127
+            lrow = 0
+            nrow = 0
+            row = 0
+            for char in range(7):
+                if bp[char] == "F":
+                    nrow = trow + lrow
+                    row = nrow // 2
+                    trow = row
+                if bp[char] == "B":
+                    nrow = trow + lrow + 1
+                    row = nrow // 2
+                    lrow = row
+            tseat = 7
+            lseat = 0
+            nseat = 0
+            seat = 0
+            for char in range(3):
+                if bp[char + 7] == "R":
+                    nseat = tseat + lseat + 1
+                    seat = nseat // 2
+                    lseat = seat
+                if bp[char + 7] == "L":
+                    nseat = tseat + lseat
+                    seat = nseat // 2
+                    tseat = seat
+            seatid = row * 8 + seat
+            listseats.append(seatid)
+            if seatid > hseat:
+                hseat = seatid
+            if seatid < l2seat:
+                l2seat = seatid
+            if seatid > highseat:
+                highseat = seatid
+
+        ergebnisse = []
+        ergebnisse.append("Höchste Sitzplatz-ID: " + str(highseat))
+        
+        listseats.sort()
+        for i in range(len(listseats) - 1):
+            if listseats[i + 1] - listseats[i] == 2:
+                ergebnisse.append("Dein Sitzplatz ist: " + str(listseats[i] + 1))
+                break
+
+        document.getElementById("output").innerText = "\n".join(ergebnisse)
+  </script>
+</body>
+</html>
